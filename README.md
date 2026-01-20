@@ -1,10 +1,58 @@
 # beagle-tester
 
-## Buildroot images
+**Automated hardware testing framework for BeagleBoard family products.**
+
+Beagle-tester validates BeagleBone boards during manufacturing and development through automated hardware tests including HDMI output, network connectivity, USB interfaces, EEPROM programming, and peripheral validation.
+
+## Table of Contents
+- [Quick Start](#quick-start)
+- [Buildroot Images](#buildroot-images)
+- [Supported Boards](#supported-boards)
+- [Supported Scanners](#supported-scanners)
+- [Installation](#installation)
+  - [DUT Software Setup](#dut-software-setup)
+  - [Host Software Setup](#host-software-setup)
+- [Barcode Format](#serial-number-barcode-format)
+- [Testing Procedures](#testing-procedures)
+  - [BeagleBone Black](#beaglebone-black)
+  - [BeagleBone Black Wireless](#beaglebone-black-wireless)
+  - [BeagleBone Blue](#beaglebone-blue)
+  - [BeagleBoard-xM](#beagleboard-xm)
+  - [GamePup Cape](#gamepup)
+  - [TechLab Cape](#techlab)
+- [New Features](#new-features)
+  - [mikroBUS Support](#1-mikrobus-clickid-support)
+  - [HDMI Testing](#2-hdmi-output-test)
+  - [Web Interface](#3-web-interface)
+  - [MQTT Integration](#4-mqtt-integration)
+
+## Quick Start
+
+### What You Need
+- BeagleBone Black, Black Wireless, or Blue board
+- 5V power supply (approved brick)
+- USB barcode scanner ([supported models](#supported-scanners))
+- HDMI TV or monitor (720p capable)
+- Ethernet cable and router (for wired models)
+
+### 5-Minute Test Procedure
+1. **Connect hardware**: HDMI to TV, Ethernet to router, power to board
+2. **Wait for boot**: Desktop appears in <2 minutes
+3. **Connect scanner**: Plug USB barcode scanner into board
+4. **Scan barcode**: Scan the 16-character code on your board
+5. **Check result**: 
+   - ✅ **Green box** = All tests passed
+   - ❌ **Red box** = Test failed (check connections)
+
+**Expected Duration:** Full test cycle completes in under 2 minutes
+
+---
+
+## Buildroot Images
 
 Download the latest releases bundled in Buildroot at https://github.com/beagleboard/buildroot/releases
 
-## Supported boards
+## Supported Boards
 
 * [BeagleBone Black](#beaglebone-black)
 * [BeagleBone Black Industrial](#beaglebone-black)
@@ -14,40 +62,43 @@ Download the latest releases bundled in Buildroot at https://github.com/beaglebo
 * [PocketBeagle GamePup Cape](#gamepup)
 * [PocketBeagle TechLab Cape](#techlab)
 
-## Supported scanners
+## Supported Scanners
 
 * [Datalogic QuickScan L](http://www.datalogic.com/eng/products/automatic-data-capture/general-duty-handheld-scanners/quickscan-l-qd2300-pd-166.html) - VID:05f9 "PSC Scanning, Inc." PID:2204 
 * [Intermec SG20 General Duty 1D/2D Handheld Scanner](http://www.intermec.com/products/scansg20t/) - VID:067E PID: 0801
 
-## _DUT_ software setup
+## Installation
+
+### DUT Software Setup
 
 For production, the boards should be flashed with an approved production image ahead of beginning this test. No additional software setup steps should be performed. For non-capes, the first 12 characters of the EEPROM should also be valid ahead of running this test, though the additional serial number characters need not and should not be programmed until this test is run.
 
 If not already setup, on a recent [BeagleBoard.org Debian image](https://beagleboard.org/latest-images), perform:
+```bash
+apt-get update
+DEBIAN_FRONTEND=noninteractive apt-get install -y roboticscape
+cd /opt/source
+git clone https://github.com/beagleboard/beagle-tester
+cd beagle-tester
+make && make install
+```
 
-    apt-get update
-    DEBIAN_FRONTEND=noninteractive apt-get install -y roboticscape
-    cd /opt/source
-    git clone https://github.com/beagleboard/beagle-tester
-    cd beagle-tester
-    make && make install
-
-## _Host_ software setup
+### Host Software Setup
 
 If you are running Windows as the _host_, make sure you [disable the Windows Firewall for ICMPv4 packets](https://kb.iu.edu/d/aopy).
 
-## Serial number barcode format
+## Serial Number Barcode Format
 
 Each board that has an on-board EEPROM should have an associated 16 digit serial number placed onto a barcode on the board.
 
 ### The first 4 ASCII characters indicate the board type:
 
-* BeagleBone Black - 00C0
-* BeagleBone Black Industrial - EIA0
-* BeagleBone Black Wireless - BWA5
-* BeagleBone Blue - BLA2
-* PocketBeagle GamePup Cape - PC00
-* PocketBeagle TechLab Cape - PC01
+* BeagleBone Black - `00C0`
+* BeagleBone Black Industrial - `EIA0`
+* BeagleBone Black Wireless - `BWA5`
+* BeagleBone Blue - `BLA2`
+* PocketBeagle GamePup Cape - `PC00`
+* PocketBeagle TechLab Cape - `PC01`
 
 ### The second 4 characters should: 
 * For non-capes, indicate the manufacturing week in the format YYWW, where YY is currently 19 and WW is currently 03.
@@ -57,63 +108,75 @@ Each board that has an on-board EEPROM should have an associated 16 digit serial
 * For capes, indicate the manufacturing week in the format YYWW, where YY is currently 19 and WW is currently 03. Capes have exclusive manufacturers, so the manufaturer-specific product code can be left off.
 * For non-capes, be a manufacturer-specific product code. If you are a new manufacturer, please choose something unique you can use to identify your boards.
 
-Manuracturer-specific allocations include, but are not limited to: 
+Manufacturer-specific allocations include, but are not limited to: 
 
-* BBGW for GHI manufactured BeagleBone Black Wireless
-* ELnn for Embest manufactured BeagleBone Blue
-* SBB for Seeed manufactured BeagleBone Black
-* SBI for Seeed manufactured BeagleBone Black Industrial
-* GPB for GHI manufactured PocketBeagle
-* SPB for Seeed manufactured PocketBeagle
+* `BBGW` for GHI manufactured BeagleBone Black Wireless
+* `ELnn` for Embest manufactured BeagleBone Blue
+* `SBB` for Seeed manufactured BeagleBone Black
+* `SBI` for Seeed manufactured BeagleBone Black Industrial
+* `GPB` for GHI manufactured PocketBeagle
+* `SPB` for Seeed manufactured PocketBeagle
 
 ### The final 4 characters should:
 * Be a sequential decimal number. If more than 10,000 boards are manufactured that week, roll over the top digit to an ASCII hex character.
 
-### 1. **mikroBUS ClickID Support**
+**Example barcodes:**
+* BeagleBone Black by Seeed: `00C01903SBB00042`
+* BBB Wireless by GHI: `BWA52105BBGW1337`
+* BeagleBone Blue by Embest: `BLA22003EL010256`
+
+---
+
+## New Features
+
+### 1. mikroBUS ClickID Support
 - Generic barcode `MKB001` triggers **auto-detection** of Click boards.  
 - Specific barcodes like `MKBRCCLICK` run direct tests.  
 - Example:
-  ```bash
+```bash
   sudo ./beagle-tester MKB001
   sudo ./beagle-tester MKBRCCLICK
-  ```
+```
 
-### 2. **HDMI Output Test**
+### 2. HDMI Output Test
 - Validates HDMI output using a USB capture device at `/dev/video0`.  
 - Run manually:
-  ```bash
+```bash
   sudo beagle-tester HDMITEST
   sudo beagle-tester HDMITEST -s   # save frame
-  ```
+```
 
-### 3. **Web Interface**
+### 3. Web Interface
 - View results in browser at:
-  ```
+```
   http://<beagle-ip>:8000
-  ```
+```
 - Auto-refresh every 2s from `/tmp/results.json`.  
 
-### 4. **MQTT Integration**
+### 4. MQTT Integration
 - Publish results to MQTT broker.  
 - Configure via `/tmp/beagle_tester.conf`:  
-  ```ini
+```ini
   [services]
   enable_mqtt = true
+  
   [broker]
   host = 127.0.0.1
   port = 1883
   topic = beagle/test/results
-  ```
+```
 - Subscribe with:
-  ```bash
+```bash
   mosquitto_sub -h 127.0.0.1 -t "beagle/test/results"
-  ```
+```
 
+---
 
+## Testing Procedures
 
 # BeagleBone Black
 
-## Required equipment
+## Required Equipment
 
 * _TV_: HDMI TV capable of 1280x720p60 (720p) (HDMI monitor if no audio testing) with HDMI-to-microHDMI cable
 * _Router_: Ethernet router (configured to answer DHCP requests and answer pings on the provided gateway) with Ethernet cable
@@ -122,7 +185,7 @@ Manuracturer-specific allocations include, but are not limited to:
 * _Power_: Approved 5V power brick
 * _DUT_: BeagleBone Black (device) under test
 
-## Test steps
+## Test Steps
 
 1. Connect microHDMI on _DUT_ to _TV_
 2. Connect Ethernet on _DUT_ to _router_
@@ -141,7 +204,7 @@ Manuracturer-specific allocations include, but are not limited to:
 
 # BeagleBone Black Wireless
 
-## Required equipment
+## Required Equipment
 
 * _TV_: HDMI TV capable of 1280x720p60 (720p) (HDMI monitor if no audio testing) with HDMI to microHDMI cable
 * _AP_: BeagleBone Black Wireless acting as a WiFi access point (should be default on production image) (SSID: BeagleBone-XXXX, PSK: BeagleBone)
@@ -150,7 +213,7 @@ Manuracturer-specific allocations include, but are not limited to:
 * _Power_: Approved 5V power brick
 * _DUT_: BeagleBone Black Wireless (device) under test
 
-## Test steps
+## Test Steps
 
 1. Ensure _AP_ is functioning nearby 
 2. Connect microHDMI on _DUT_ to _TV_
@@ -169,7 +232,7 @@ Manuracturer-specific allocations include, but are not limited to:
 
 # BeagleBone Blue
 
-## Required equipment
+## Required Equipment
 
 * _AP_: BeagleBone Blue acting as a WiFi access point (use beagle-tester-host-setup.sh script) (SSID: BeagleBone-XXXX, PSK: BeagleBone)
 * _Host_: BeagleBone Blue or other computer (configured to make DHCP requests over USB RNDIS interface and answer pings, use beagle-tester-host-setup.sh script)
@@ -177,7 +240,7 @@ Manuracturer-specific allocations include, but are not limited to:
 * _Power_: Approved 12V power brick
 * _DUT_: BeagleBone Blue (device) under test
 
-## Test steps
+## Test Steps
 
 1. Ensure _AP_ is functioning nearby
 2. Connect a wire from WP to GND to enable EEPROM writing of board revision and serial number
@@ -193,7 +256,7 @@ Manuracturer-specific allocations include, but are not limited to:
 
 # BeagleBoard-xM
 
-## Required equipment
+## Required Equipment
 
 * _TV_: DVI-D/HDMI TV capable of 1280x1024 with HDMI cable
 * _Router_: Ethernet router (configured to answer DHCP requests and answer pings on the provided gateway)
@@ -204,7 +267,7 @@ Manuracturer-specific allocations include, but are not limited to:
 * _Power_: Approved 5V power brick
 * _DUT_: BeagleBoard-xM (device) under test
 
-## Test steps
+## Test Steps
 
 1. Connect HDMI on _DUT_ to _TV_
 2. Connect Ethernet on _DUT_ to _router_
@@ -227,14 +290,14 @@ Manuracturer-specific allocations include, but are not limited to:
 
 # GamePup
 
-## Required equipment
+## Required Equipment
 
 * _Host_: PocketBeagle used to execute the test with programmed microSD inserted
 * _Scanner_: A supported barcode scanner (listed above) (along with a suitable 16 character barcode on the device under test)
 * _Power_: Approved 5V power brick with microUSB cable
 * _DUT_: GapePup Cape (device) under test
 
-## Test steps
+## Test Steps
 
 1. Connect _host_ and _DUT_
 2. Connect a wire across the EEPROM jumper to enable EEPROM writing of board revision and serial number
@@ -266,14 +329,14 @@ Manuracturer-specific allocations include, but are not limited to:
 
 # TechLab
 
-## Required equipment
+## Required Equipment
 
 * _Host_: PocketBeagle used to execute the test with programmed microSD inserted
 * _Scanner_: A supported barcode scanner (listed above) (along with a suitable 16 character barcode on the device under test)
 * _Power_: Approved 5V power brick with microUSB cable
 * _DUT_: TechLab Cape (device) under test
 
-## Test steps
+## Test Steps
 
 1. Connect _host_ and _DUT_
 2. Connect a wire across the EEPROM jumper to enable EEPROM writing of board revision and serial number
