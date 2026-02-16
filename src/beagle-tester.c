@@ -43,13 +43,13 @@ void do_fill_screen(struct fb_info *fb_info, int pattern);
 void draw_pixel(struct fb_info *fb_info, int x, int y, unsigned color);
 
 #define MODEL_BOARD "TI OMAP3 BeagleBoard"
-#define MODEL_XM    "TI OMAP3 BeagleBoard xM"
-#define MODEL_X15   "TI AM5728 BeagleBoard-X15"
-#define MODEL_BONE  "TI AM335x BeagleBone"
+#define MODEL_XM "TI OMAP3 BeagleBoard xM"
+#define MODEL_X15 "TI AM5728 BeagleBoard-X15"
+#define MODEL_BONE "TI AM335x BeagleBone"
 #define MODEL_BLACK "TI AM335x BeagleBone Black"
-#define MODEL_WIFI  "TI AM335x BeagleBone Black Wireless"
-#define MODEL_AI    "TI AM5729 BeagleBone AI"
-#define MODEL_BLUE  "TI AM335x BeagleBone Blue"
+#define MODEL_WIFI "TI AM335x BeagleBone Black Wireless"
+#define MODEL_AI "TI AM5729 BeagleBone AI"
+#define MODEL_BLUE "TI AM335x BeagleBone Blue"
 #define MODEL_OSD3358_BSM_REF "Octavo Systems OSD3358-SM-RED"
 #define COLOR_TEXT 0xffffffu
 #define COLOR_PASS 0x00ff00u
@@ -57,7 +57,7 @@ void draw_pixel(struct fb_info *fb_info, int x, int y, unsigned color);
 #define SCAN_VALUE_REPEAT "BURN-IN"
 #define SCAN_VALUE_COLORBAR "COLORBAR"
 #define SCAN_VALUE_STOP "STOP"
-#define MAX_RESULTS 256 //added for struct test_result
+#define MAX_RESULTS 256 // added for struct test_result
 int fail = 0;
 int notice_line = 0;
 int display = 1;
@@ -69,7 +69,7 @@ void do_colorbar();
 int blue_specific_tests();
 #endif
 int osd3358_sm_ref_design_tests();
-void set_led_trigger(const char * led, const char * mode);
+void set_led_trigger(const char *led, const char *mode);
 void set_user_leds(int code);
 int gpio_out_test(const char *name, unsigned pin);
 
@@ -111,40 +111,39 @@ void spawn_mqtt_publisher_async(const char *json_path, struct test_result *resul
 /********************************************/
 /* Per https://github.com/beagleboard/capes/blob/master/README.mediawiki */
 static struct cape capes[] = {
-	{ "BC00", "BBORG_COMMS", 0x56, "Industrial Comms Cape", test_comms_cape },
-	{ "BC01", "BBORG_DISPLAY18", 0x57, "1.8\" Display Cape", test_display18_cape },
-	{ "BC02", "BBORG_DISPLAY50", 0x57, "5\" Display Cape", test_display50_cape },
-	{ "BC03", "BBORG_DISPLAY70", 0x57, "7\" Display Cape", test_display70_cape },
-	{ "BC04", "BBORG_LOAD", 0x54, "Load Driver Cape", test_load_cape },
-	{ "BC05", "BBORG_MOTOR", 0x55, "Motor Driver Cape", test_motor_cape },
-	{ "BC06", "BBORG_POWER", 0, "Power Supply Cape", test_power_cape },
-	{ "BC07", "BBORG_PROTO", 0x57, "Prototyping Cape", test_proto_cape },
-	{ "BC08", "BBORG_RELAY", 0x54, "Relay Cape", test_relay_cape },
-	{ "BC09", "BBORG_ROBOTICS", 0, "Robotics Cape", test_robotics_cape },
-	{ "BC0A", "BBORG_SERVO", 0x54, "Servo Cape", test_servo_cape },
-	{ "PC00", "BBORG_GAMEPUP", 0x57, "GamePup Cape", test_gamepup_cape },
-	{ "PC01", "BBORG_TECHLAB", 0x57, "TechLab Cape", test_techlab_cape },
-	{ "PC02", "BBORG_PPILOT", 0x57, "PocketPilot Cape", test_ppilot_cape },
+	{"BC00", "BBORG_COMMS", 0x56, "Industrial Comms Cape", test_comms_cape},
+	{"BC01", "BBORG_DISPLAY18", 0x57, "1.8\" Display Cape", test_display18_cape},
+	{"BC02", "BBORG_DISPLAY50", 0x57, "5\" Display Cape", test_display50_cape},
+	{"BC03", "BBORG_DISPLAY70", 0x57, "7\" Display Cape", test_display70_cape},
+	{"BC04", "BBORG_LOAD", 0x54, "Load Driver Cape", test_load_cape},
+	{"BC05", "BBORG_MOTOR", 0x55, "Motor Driver Cape", test_motor_cape},
+	{"BC06", "BBORG_POWER", 0, "Power Supply Cape", test_power_cape},
+	{"BC07", "BBORG_PROTO", 0x57, "Prototyping Cape", test_proto_cape},
+	{"BC08", "BBORG_RELAY", 0x54, "Relay Cape", test_relay_cape},
+	{"BC09", "BBORG_ROBOTICS", 0, "Robotics Cape", test_robotics_cape},
+	{"BC0A", "BBORG_SERVO", 0x54, "Servo Cape", test_servo_cape},
+	{"PC00", "BBORG_GAMEPUP", 0x57, "GamePup Cape", test_gamepup_cape},
+	{"PC01", "BBORG_TECHLAB", 0x57, "TechLab Cape", test_techlab_cape},
+	{"PC02", "BBORG_PPILOT", 0x57, "PocketPilot Cape", test_ppilot_cape},
 };
 
 /* Per https://github.com/beagleboard/beaglebone-black/wiki/System-Reference-Manual#824-eeprom-data-format */
 const char cape_eeprom[88] = {
-	0xAA, 0x55, 0x33, 0xEE,		/* header (4) */
-	0x41, 0x31,			/* format version (2) */
-	0, 0, 0, 0, 0, 0, 0, 0,		/* board name (32)@6 */
+	0xAA, 0x55, 0x33, 0xEE, /* header (4) */
+	0x41, 0x31,				/* format version (2) */
+	0, 0, 0, 0, 0, 0, 0, 0, /* board name (32)@6 */
 	0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0,
-	0x30, 0x30, 0x30, 0x30,		/* board version (4)@38 */
-	'B', 'e', 'a', 'g', 'l', 'e',	/* manufacturer (16)@42 */
+	0x30, 0x30, 0x30, 0x30,		  /* board version (4)@38 */
+	'B', 'e', 'a', 'g', 'l', 'e', /* manufacturer (16)@42 */
 	'B', 'o', 'a', 'r', 'd', '.',
 	'o', 'r', 'g', 0,
-	0, 0, 0, 0, 0, 0, 0, 0,		/* part number (16)@58 */
+	0, 0, 0, 0, 0, 0, 0, 0, /* part number (16)@58 */
 	0, 0, 0, 0, 0, 0, 0, 0,
-	0, 0,				/* number of pins (2)@60 */
-	0, 0, 0, 0, 0, 0, 0, 0,		/* serial number (12)@76 */
-	0, 0, 0, 0
-};
+	0, 0,					/* number of pins (2)@60 */
+	0, 0, 0, 0, 0, 0, 0, 0, /* serial number (12)@76 */
+	0, 0, 0, 0};
 
 #ifndef ENABLE_BLUE
 volatile int exiting = 0;
@@ -159,18 +158,20 @@ static void do_stop()
 #endif
 }
 
-int main(int argc, char** argv)
+int main(int argc, char **argv)
 {
-    const char *config_path = "/tmp/beagle_tester.conf";  // default path
+	const char *config_path = "/tmp/beagle_tester.conf"; // default path
 
-    if (argc > 1) {
-        config_path = argv[1];  // override if provided
-    }
-    // Load config once
-    struct app_config cfg;
-    if (load_config_path(&cfg, config_path) != 0) {
-        fprintf(stderr, "Warning: Failed to load config file at %s\n", config_path);
-    }
+	if (argc > 1)
+	{
+		config_path = argv[1]; // override if provided
+	}
+	// Load config once
+	struct app_config cfg;
+	if (load_config_path(&cfg, config_path) != 0)
+	{
+		fprintf(stderr, "Warning: Failed to load config file at %s\n", config_path);
+	}
 
 	unsigned short barcode_id[4];
 	int barcode = open("/dev/input/beagle-barcode", O_RDONLY);
@@ -184,15 +185,16 @@ int main(int argc, char** argv)
 	fprintf(stderr, "Starting beagle-tester.\n");
 	fflush(stderr);
 
-	if (!barcode) {
+	if (!barcode)
+	{
 		fprintf(stderr, "ERROR: valid barcode scanner not found.\n");
 		fflush(stderr);
 	}
 
-	//FILE *errlog = fopen("/var/log/beagle-tester.log", "w");
+	// FILE *errlog = fopen("/var/log/beagle-tester.log", "w");
 	ioctl(barcode, EVIOCGID, barcode_id);
 	fprintf(stderr, "Found input device ID: bus 0x%x vendor 0x%x product 0x%x version 0x%x\n",
-		barcode_id[ID_BUS], barcode_id[ID_VENDOR], barcode_id[ID_PRODUCT], barcode_id[ID_VERSION]);
+			barcode_id[ID_BUS], barcode_id[ID_VENDOR], barcode_id[ID_PRODUCT], barcode_id[ID_VERSION]);
 	fflush(stderr);
 
 	system("/usr/sbin/beagle-tester-open.sh");
@@ -204,11 +206,14 @@ int main(int argc, char** argv)
 	set_led_trigger("beaglebone:green:usr3", "default-on");
 	set_led_trigger("beaglebone:green:usr4", "default-on");
 
-	if (access("/dev/fb0", W_OK)) {
+	if (access("/dev/fb0", W_OK))
+	{
 		fprintf(stderr, "Unable to write to /dev/fb0\n");
 		fflush(stderr);
 		display = 0;
-	} else {
+	}
+	else
+	{
 		fb_open(0, &fb_info);
 		do_colorbar();
 	}
@@ -220,9 +225,11 @@ int main(int argc, char** argv)
 	/** This is the main execution loop        **/
 	/********************************************/
 #ifdef ENABLE_BLUE
-	while (rc_get_state()!=EXITING) {
+	while (rc_get_state() != EXITING)
+	{
 #else
-	while (!exiting) {
+	while (!exiting)
+	{
 #endif
 		FD_ZERO(&rdfs);
 		FD_SET(barcode, &rdfs);
@@ -230,36 +237,41 @@ int main(int argc, char** argv)
 		timeout.tv_usec = 4000;
 		rd = select(barcode + 1, &rdfs, NULL, NULL, &timeout);
 #ifdef ENABLE_BLUE
-		if (rc_get_state()==EXITING)
+		if (rc_get_state() == EXITING)
 #else
 		if (exiting)
 #endif
 			break;
-		if (rd > 0) {
+		if (rd > 0)
+		{
 			rd = read(barcode, ev, sizeof(ev));
 		}
 
 		/********************************************/
 		/** Handle barcode scanner raw input       **/
 		/********************************************/
-		for (i = 0; i < rd; i += (int)sizeof(struct input_event)) {
+		for (i = 0; i < rd; i += (int)sizeof(struct input_event))
+		{
 			unsigned int type, code, value;
 
-			if ((rd % (int) sizeof(struct input_event)) != 0) {
-				//fprintf(stderr, "Data too small: %d\n", rd); fflush(stderr);
+			if ((rd % (int)sizeof(struct input_event)) != 0)
+			{
+				// fprintf(stderr, "Data too small: %d\n", rd); fflush(stderr);
 				break;
 			}
 
-			n = i / (int) sizeof(struct input_event);
+			n = i / (int)sizeof(struct input_event);
 
 			type = ev[n].type;
 			code = ev[n].code;
 			value = ev[n].value;
 
-			//fprintf(stderr, "Event: %02x %02x %06x\n", type, code, value); fflush(stderr);
+			// fprintf(stderr, "Event: %02x %02x %06x\n", type, code, value); fflush(stderr);
 
-			if ((type == 1) && (value == 1)) {
-				switch (code) {
+			if ((type == 1) && (value == 1))
+			{
+				switch (code)
+				{
 				default:
 					break;
 				case KEY_ENTER:
@@ -420,16 +432,17 @@ int main(int argc, char** argv)
 					break;
 				}
 			}
-			//fprintf(stderr, "*"); fflush(stderr);
+			// fprintf(stderr, "*"); fflush(stderr);
 		}
 
 		/********************************************/
 		/** Process command-line inputs            **/
 		/********************************************/
-		if(scan_i == 0 && argc > 2) {
+		if (scan_i == 0 && argc > 2)
+		{
 			// this skips argv[0] (program name) and argv[1] (config path)
 			// process remaining arguments as scan values
-			strcpy(scan_value, argv[argc-1]);
+			strcpy(scan_value, argv[argc - 1]);
 			run = 1;
 			argc--;
 		}
@@ -437,13 +450,16 @@ int main(int argc, char** argv)
 		/********************************************/
 		/** Display CISPR colorbar while idle      **/
 		/********************************************/
-		if (run == 0) {
-			if (display) do_colorbar();
+		if (run == 0)
+		{
+			if (display)
+				do_colorbar();
 		}
 		/********************************************/
 		/** Handle case where STOP is requested    **/
 		/********************************************/
-		if (!strcmp(scan_value, SCAN_VALUE_STOP)) {
+		if (!strcmp(scan_value, SCAN_VALUE_STOP))
+		{
 #ifdef ENABLE_BLUE
 			rc_set_state(EXITING);
 #else
@@ -454,8 +470,10 @@ int main(int argc, char** argv)
 		/********************************************/
 		/** Handle a request to run a test         **/
 		/********************************************/
-		else if (run == 1) {
-			if (display) do_fill_screen(&fb_info, 0);
+		else if (run == 1)
+		{
+			if (display)
+				do_fill_screen(&fb_info, 0);
 			beagle_test(scan_value);
 			fprintf(stderr, "Test fails: %d\n", fail);
 			fflush(stderr);
@@ -463,43 +481,54 @@ int main(int argc, char** argv)
 			printf("Results written to JSON");
 
 			// for launching web server
-			if (cfg.enable_web) {
+			if (cfg.enable_web)
+			{
 				spawn_web_server_async("/tmp/results.json", test_results, result_count);
 			}
 
 			// for launching mqtt server
-			if (cfg.enable_mqtt) {
+			if (cfg.enable_mqtt)
+			{
 				spawn_mqtt_publisher_async("/tmp/results.json", test_results, result_count, &cfg);
 			}
 
-			if (fail > 0) {
+			if (fail > 0)
+			{
 				printf("RESULT: \033[41;30;5m FAIL \033[0m\n");
-			} else {
- 				printf("RESULT: PASS \n");
+			}
+			else
+			{
+				printf("RESULT: PASS \n");
 			}
 #ifdef ENABLE_BLUE
-			if (rc_get_state()==EXITING) {
+			if (rc_get_state() == EXITING)
+			{
 #else
-			if (exiting) {
+			if (exiting)
+			{
 #endif
 				run = 0;
 				break;
-			} else if (!strcmp(scan_value, SCAN_VALUE_REPEAT)) {
+			}
+			else if (!strcmp(scan_value, SCAN_VALUE_REPEAT))
+			{
 				// pause 4 seconds and run again
 				sleep(4);
-			} else {
+			}
+			else
+			{
 				memset(scan_value, 0, sizeof(scan_value));
 				run = 2;
 			}
 		}
 	}
 
-	if (display) do_fill_screen(&fb_info, 4);
+	if (display)
+		do_fill_screen(&fb_info, 4);
 	set_user_leds(-1);
 	system("/usr/sbin/beagle-tester-close.sh");
 	set_led_trigger("red", "none");
 	set_led_trigger("green", "none");
-
 
 	return 0;
 }
@@ -512,7 +541,7 @@ void beagle_test(const char *scan_value)
 	char str2[50];
 	char wlan0_ap[50];
 	char wlan0_host[50];
-        int len, off;
+	int len, off;
 	char model[70];
 	FILE *fp;
 	unsigned x, y;
@@ -527,75 +556,86 @@ void beagle_test(const char *scan_value)
 	beagle_notice("tester", "$Id$");
 #endif
 
-    /********************************************/
-    /**  Handle HDMITEST Condition     **/
-    /********************************************/
+	/********************************************/
+	/**  Handle HDMITEST Condition     **/
+	/********************************************/
 
-    if (strcmp(scan_value, "HDMITEST") == 0) {
-        int r = system("/usr/sbin/hdmi_test");
-        beagle_notice("hdmi", r == 0 ? "pass" : "fail");
-        exit(r != 0);
-    }
+	if (strcmp(scan_value, "HDMITEST") == 0)
+	{
+		int r = system("/usr/sbin/hdmi_test");
+		beagle_notice("hdmi", r == 0 ? "pass" : "fail");
+		exit(r != 0);
+	}
 
+	/********************************************/
+	/**  Handle MKB001 barcode scan     **/
+	/********************************************/
+	if (strncmp(scan_value, "MKB001", 6) == 0)
+	{
+		beagle_notice("clickid", "detecting...");
 
-    /********************************************/
-    /**  Handle MKB001 barcode scan     **/
-    /********************************************/
-    if (strncmp(scan_value, "MKB001", 6) == 0) {
-        beagle_notice("clickid", "detecting...");
+		r = system("./clickid_detect > /tmp/click_id.txt");
 
-        r = system("./clickid_detect > /tmp/click_id.txt");
+		if (r == 0)
+		{
+			FILE *fp = fopen("/tmp/click_id.txt", "r");
+			if (fp)
+			{
+				char detected_id[64];
+				fgets(detected_id, sizeof(detected_id), fp);
+				fclose(fp);
 
-        if (r == 0) {
-            FILE *fp = fopen("/tmp/click_id.txt", "r");
-            if (fp) {
-                char detected_id[64];
-                fgets(detected_id, sizeof(detected_id), fp);
-                fclose(fp);
+				// add "MKB" prefix to click
+				char full_id[70];
+				snprintf(full_id, sizeof(full_id), "MKB%s", detected_id);
 
-                // add "MKB" prefix to click
-                char full_id[70];
-                snprintf(full_id, sizeof(full_id), "MKB%s", detected_id);
+				// Remove any trailing newline
+				full_id[strcspn(full_id, "\r\n")] = 0;
 
-                // Remove any trailing newline
-                full_id[strcspn(full_id, "\r\n")] = 0;
+				beagle_notice("found", full_id);
 
-                beagle_notice("found", full_id);
+				beagle_test(full_id); // Recursively call.
+				return;
+			}
+		}
 
-                beagle_test(full_id);  // Recursively call.
-                return;
-            }
-        }
+		beagle_notice("clickid", "not found");
+		fail = 1;
+		goto done;
+	}
 
-        beagle_notice("clickid", "not found");
-        fail = 1;
-        goto done;
-    }
-
-    /********************************************/
-    /** 2. Handle ClickID-specific test dispatch **/
-    /********************************************/
-    for (int i = 0; i < click_test_table_size; i++) {
-        if (strcmp(scan_value, click_test_table[i].click_id) == 0) {
-            beagle_notice("click", scan_value);
-            int r = click_test_table[i].run_test();
-            if (r == 0) {
-                beagle_notice(scan_value, "PASS");
-            } else {
-                beagle_notice(scan_value, "FAIL");
-                fail = 1;
-            }
-            return;
-        }
-    }
+	/********************************************/
+	/** 2. Handle ClickID-specific test dispatch **/
+	/********************************************/
+	for (int i = 0; i < click_test_table_size; i++)
+	{
+		if (strcmp(scan_value, click_test_table[i].click_id) == 0)
+		{
+			beagle_notice("click", scan_value);
+			int r = click_test_table[i].run_test();
+			if (r == 0)
+			{
+				beagle_notice(scan_value, "PASS");
+			}
+			else
+			{
+				beagle_notice(scan_value, "FAIL");
+				fail = 1;
+			}
+			return;
+		}
+	}
 
 	/********************************************/
 	/** Handle case test is on a cape          **/
 	/** Use the ID and cape array to call test **/
 	/********************************************/
-	if(!strncmp(scan_value, "BC", 2) || !strncmp(scan_value, "PC", 2)) {
-		for(x = 0; x < sizeof(capes) / sizeof(capes[0]); x++) {
-			if(!strncmp(scan_value, capes[x].prefix, 4)) {
+	if (!strncmp(scan_value, "BC", 2) || !strncmp(scan_value, "PC", 2))
+	{
+		for (x = 0; x < sizeof(capes) / sizeof(capes[0]); x++)
+		{
+			if (!strncmp(scan_value, capes[x].prefix, 4))
+			{
 				beagle_notice("model", capes[x].name);
 				fail = capes[x].test(scan_value, x);
 				goto done;
@@ -607,26 +647,33 @@ void beagle_test(const char *scan_value)
 	fgets(str, sizeof(str), fp);
 	fclose(fp);
 	strcpy(model, str);
-        len = strlen(str);
-	len--; str[len] = 0; // remove trailing character
-        off = (len > 25) ? len-25 : 0;
+	len = strlen(str);
+	len--;
+	str[len] = 0; // remove trailing character
+	off = (len > 25) ? len - 25 : 0;
 	beagle_notice("model", &str[off]);
-	if(!strcmp(model, MODEL_BLACK)) {
-		if(strncmp(scan_value, "00", 2)) {
+	if (!strcmp(model, MODEL_BLACK))
+	{
+		if (strncmp(scan_value, "00", 2))
+		{
 			beagle_notice("model", "fail");
 			fail = 1;
 			goto done;
 		}
 	}
-	else if(!strcmp(model, MODEL_WIFI)) {
-		if(strncmp(scan_value, "BW", 2)) {
+	else if (!strcmp(model, MODEL_WIFI))
+	{
+		if (strncmp(scan_value, "BW", 2))
+		{
 			beagle_notice("model", "fail");
 			fail = 1;
 			goto done;
 		}
 	}
-	else if(!strcmp(model, MODEL_BLUE)) {
-		if(strncmp(scan_value, "BL", 2)) {
+	else if (!strcmp(model, MODEL_BLUE))
+	{
+		if (strncmp(scan_value, "BL", 2))
+		{
 			beagle_notice("model", "fail");
 			fail = 1;
 			goto done;
@@ -642,9 +689,10 @@ void beagle_test(const char *scan_value)
 	fp = fopen("/etc/dogtag", "r");
 	fgets(str, sizeof(str), fp);
 	fclose(fp);
-        len = strlen(str);
-	len--; str[len] = 0; // remove trailing character
-        off = (len > 25) ? len-25 : 0;
+	len = strlen(str);
+	len--;
+	str[len] = 0; // remove trailing character
+	off = (len > 25) ? len - 25 : 0;
 	beagle_notice("dogtag", &str[off]);
 
 	strcpy(str, "memtester 1M 1 > /dev/null");
@@ -655,15 +703,19 @@ void beagle_test(const char *scan_value)
 	beagle_notice("memory", r ? "fail" : "pass");
 
 	// if we have WiFi
-	if(!strcmp(model, MODEL_WIFI) || !strcmp(model, MODEL_BLUE)) {
+	if (!strcmp(model, MODEL_WIFI) || !strcmp(model, MODEL_BLUE))
+	{
 		// connect to ap
 		system("bb-connect-ap > /tmp/beagle-tester-ap");
 		fp = fopen("/tmp/beagle-tester-ap", "r");
-		if (fp != NULL) {
-			fgets(str2, sizeof(str2)-1, fp);
+		if (fp != NULL)
+		{
+			fgets(str2, sizeof(str2) - 1, fp);
 			str2[25] = 0;
 			fclose(fp);
-		} else {
+		}
+		else
+		{
 			str2[0] = 0;
 		}
 		beagle_notice("ap", str2);
@@ -671,42 +723,53 @@ void beagle_test(const char *scan_value)
 		// fetch wlan0 address
 		system("ip -4 addr show wlan0 | grep inet | awk '{print $2}' | cut -d/ -f1 | tr -d '\n' | tr -d '\r' > /tmp/beagle-tester-wlan0-host");
 		fp = fopen("/tmp/beagle-tester-wlan0-host", "r");
-		if (fp != NULL) {
-			fgets(wlan0_host, sizeof(wlan0_host)-1, fp);
+		if (fp != NULL)
+		{
+			fgets(wlan0_host, sizeof(wlan0_host) - 1, fp);
 			fclose(fp);
-		} else {
+		}
+		else
+		{
 			wlan0_host[0] = 0;
 		}
 
 		// fetch wlan0 gateway
 		system("ip route | grep -E 'wlan0|link' | grep -Ev 'src|default' | awk '{print $1}' > /tmp/beagle-tester-wlan0-gw");
 		fp = fopen("/tmp/beagle-tester-wlan0-gw", "r");
-		if (fp != NULL) {
-			fgets(wlan0_ap, sizeof(wlan0_ap)-1, fp);
+		if (fp != NULL)
+		{
+			fgets(wlan0_ap, sizeof(wlan0_ap) - 1, fp);
 			fclose(fp);
-		} else {
+		}
+		else
+		{
 			wlan0_ap[0] = 0;
 		}
 
 		sprintf(str, "ping -c 4 -w 10 -I %s %s",
-			wlan0_host, wlan0_ap);
+				wlan0_host, wlan0_ap);
 		fprintf(stderr, str);
 		fprintf(stderr, "\n");
 		fflush(stderr);
 		r = system(str);
 		fprintf(stderr, "ping returned: %d\n", r);
 		beagle_notice("wifi", r ? "fail" : "pass");
-	} else { // Ethernet
+	}
+	else
+	{ // Ethernet
 		fp = popen("ip route get 1.1.1.1 | perl -n -e 'print $1 if /via (.*) dev/'",
-			 "r"); // fetch gateway
-		if (fp != NULL) {
-			fgets(str2, sizeof(str2)-1, fp);
+				   "r"); // fetch gateway
+		if (fp != NULL)
+		{
+			fgets(str2, sizeof(str2) - 1, fp);
 			pclose(fp);
-		} else {
+		}
+		else
+		{
 			str2[0] = 0;
 		}
 		sprintf(str, "ping -s 8184 -i 0.01 -q -c 150 -w 2 -I eth0 %s",
-			 str2);
+				str2);
 		fprintf(stderr, str);
 		fprintf(stderr, "\n");
 		fflush(stderr);
@@ -715,9 +778,12 @@ void beagle_test(const char *scan_value)
 	}
 
 	// if BeagleBoard-xM
-	if(!strcmp(model, MODEL_XM)) {
+	if (!strcmp(model, MODEL_XM))
+	{
 		sprintf(str, "ping -s 8184 -i 0.01 -q -c 90 -w 2 -I 192.168.9.2 192.168.9.1");
-	} else {
+	}
+	else
+	{
 		sprintf(str, "ping -s 8184 -i 0.01 -q -c 150 -w 2 -I 192.168.7.2 192.168.7.1");
 	}
 	fprintf(stderr, str);
@@ -726,17 +792,19 @@ void beagle_test(const char *scan_value)
 	r = system(str);
 	beagle_notice("usb dev", r ? "fail" : "pass");
 	// newly added: HDMI Tests
-	//const char *model = get_device_model();
+	// const char *model = get_device_model();
 	if (strstr(model, "BeagleBone Black") || strstr(model, "BeagleBoard") ||
-    strstr(model, "X15") || strstr(model, "AI")) {
+		strstr(model, "X15") || strstr(model, "AI"))
+	{
 
-    int r = system("/usr/sbin/hdmi_test");
-    beagle_notice("hdmi", r == 0 ? "pass" : "fail");
-    fail |= (r != 0);
-    }
+		int r = system("/usr/sbin/hdmi_test");
+		beagle_notice("hdmi", r == 0 ? "pass" : "fail");
+		fail |= (r != 0);
+	}
 
 	// if BeagleBoard-xM
-	if(!strcmp(model, MODEL_XM)) {
+	if (!strcmp(model, MODEL_XM))
+	{
 		sprintf(str, "timeout 8 hdparm -q -t --direct /dev/sda");
 		fprintf(stderr, str);
 		fprintf(stderr, "\n");
@@ -761,21 +829,24 @@ void beagle_test(const char *scan_value)
 
 #ifdef ENABLE_BLUE
 	// if BeagleBone Blue
-	if(!strcmp(model, MODEL_BLUE)) {
+	if (!strcmp(model, MODEL_BLUE))
+	{
 		r = blue_specific_tests();
 		beagle_notice("sensors", r ? "fail" : "pass");
 	}
 #endif
 
 	// If OSD3358-SM-RED
-	if(!strcmp(model, MODEL_OSD3358_BSM_REF)){
+	if (!strcmp(model, MODEL_OSD3358_BSM_REF))
+	{
 		r = osd3358_sm_ref_design_tests();
 		beagle_notice("OSD3358-SM Reference Design board components", r ? "fail" : "pass");
 	}
 
 	// if not xM nor X15, didn't fail and we aren't in repeat mode
-	if(strcmp(model, MODEL_XM) && strcmp(model, MODEL_X15) &&
-			!fail && strcmp(scan_value, SCAN_VALUE_REPEAT)) {
+	if (strcmp(model, MODEL_XM) && strcmp(model, MODEL_X15) &&
+		!fail && strcmp(scan_value, SCAN_VALUE_REPEAT))
+	{
 		lseek(fd_sn, 0, SEEK_SET);
 		r = read(fd_sn, str, 12);
 
@@ -800,17 +871,22 @@ void beagle_test(const char *scan_value)
 
 done:
 	color = fail ? COLOR_FAIL : COLOR_PASS;
-	if (display) {
-		for (y = fb_info.var.yres/2; y < fb_info.var.yres; y++) {
-			for (x = fb_info.var.xres/2; x < fb_info.var.xres; x++)
+	if (display)
+	{
+		for (y = fb_info.var.yres / 2; y < fb_info.var.yres; y++)
+		{
+			for (x = fb_info.var.xres / 2; x < fb_info.var.xres; x++)
 				draw_pixel(&fb_info, x, y, color);
 		}
 	}
 
-	if (fail) {
+	if (fail)
+	{
 		set_led_trigger("red", "timer");
 		set_led_trigger("green", "none");
-	} else {
+	}
+	else
+	{
 		set_led_trigger("beaglebone:green:usr0", "default-on");
 		set_led_trigger("beaglebone:green:usr1", "default-on");
 		set_led_trigger("beaglebone:green:usr2", "default-on");
@@ -823,13 +899,14 @@ done:
 
 void beagle_notice(const char *test, const char *status)
 {
-    //added to store test data in struct.
-    if (result_count < MAX_RESULTS) {
-            strncpy(test_results[result_count].test, test, sizeof(test_results[result_count].test));
-            strncpy(test_results[result_count].status, status, sizeof(test_results[result_count].status));
-            test_results[result_count].timestamp = time(NULL);
-            result_count++;
-        }
+	// added to store test data in struct.
+	if (result_count < MAX_RESULTS)
+	{
+		strncpy(test_results[result_count].test, test, sizeof(test_results[result_count].test));
+		strncpy(test_results[result_count].status, status, sizeof(test_results[result_count].status));
+		test_results[result_count].timestamp = time(NULL);
+		result_count++;
+	}
 
 	const char *fmt = "%8.8s: %-25.25s";
 	unsigned color = COLOR_TEXT;
@@ -837,7 +914,8 @@ void beagle_notice(const char *test, const char *status)
 
 	set_user_leds(notice_line);
 
-	if(!strcmp(status, "fail")) {
+	if (!strcmp(status, "fail"))
+	{
 		fail++;
 		color = COLOR_FAIL;
 	}
@@ -846,7 +924,7 @@ void beagle_notice(const char *test, const char *status)
 	fprintf(stderr, "\n");
 	fflush(stderr);
 	if (display)
-		fb_put_string(&fb_info, 20, 50+notice_line*10, str, 70, color, 1, 70);
+		fb_put_string(&fb_info, 20, 50 + notice_line * 10, str, 70, color, 1, 70);
 	notice_line++;
 }
 
@@ -856,7 +934,8 @@ void do_colorbar()
 	static int cur_x = 0, cur_dir = 0;
 	int x, y;
 
-	if (!init) {
+	if (!init)
+	{
 		if (fb_info.var.xres == 1920 && fb_info.var.bits_per_pixel == 32)
 			system("xzcat /usr/share/beagle-tester/itu-r-bt1729-colorbar-2048x1080-32.raw.xz > /dev/fb0");
 		else if (fb_info.var.xres == 1280 && fb_info.var.bits_per_pixel == 32)
@@ -886,27 +965,33 @@ void do_colorbar()
 		init = 1;
 	}
 
-	for (x = cur_x; x < cur_x+4; x++)
-		for (y = (388*(int)fb_info.var.yres)/480; y < (405*(int)fb_info.var.yres)/480; y++)
-			draw_pixel(&fb_info, x+(int)fb_info.var.xres/2, y, 0x000000);
+	for (x = cur_x; x < cur_x + 4; x++)
+		for (y = (388 * (int)fb_info.var.yres) / 480; y < (405 * (int)fb_info.var.yres) / 480; y++)
+			draw_pixel(&fb_info, x + (int)fb_info.var.xres / 2, y, 0x000000);
 
-	if (cur_dir == 0) {
+	if (cur_dir == 0)
+	{
 		cur_x++;
-		if (cur_x >= 56*(int)fb_info.var.xres/400) cur_dir = 1;
-	} else {
+		if (cur_x >= 56 * (int)fb_info.var.xres / 400)
+			cur_dir = 1;
+	}
+	else
+	{
 		cur_x--;
-		if (cur_x <= -58*(int)fb_info.var.xres/400) cur_dir = 0;
+		if (cur_x <= -58 * (int)fb_info.var.xres / 400)
+			cur_dir = 0;
 	}
 
-	for (x = cur_x; x < cur_x+4; x++)
-		for (y = (388*(int)fb_info.var.yres)/480; y < (405*(int)fb_info.var.yres)/480; y++)
-			draw_pixel(&fb_info, x+(int)fb_info.var.xres/2, y, 0xffffff);
+	for (x = cur_x; x < cur_x + 4; x++)
+		for (y = (388 * (int)fb_info.var.yres) / 480; y < (405 * (int)fb_info.var.yres) / 480; y++)
+			draw_pixel(&fb_info, x + (int)fb_info.var.xres / 2, y, 0xffffff);
 
-	//usleep(4444);
+	// usleep(4444);
 }
 
 #ifdef ENABLE_BLUE
-int blue_specific_tests() {
+int blue_specific_tests()
+{
 	int ret;
 
 	// use defaults for now, except also enable magnetometer.
@@ -917,7 +1002,8 @@ int blue_specific_tests() {
 	conf.gpio_interrupt_pin = 117;
 	conf.enable_magnetometer = 1;
 
-	if(rc_adc_init()){
+	if (rc_adc_init())
+	{
 		fprintf(stderr, "ERROR: rc_adc_init() failed to initialize adc\n");
 		return -1;
 	}
@@ -925,7 +1011,8 @@ int blue_specific_tests() {
 	// check charger by checking for the right voltage on the batt line
 	v = rc_adc_batt();
 	fprintf(stderr, "battery input/charger voltage: %.2fV\n", v);
-	if(v>10.0 || v<6.0) {
+	if (v > 10.0 || v < 6.0)
+	{
 		fprintf(stderr, "ERROR: battery input voltage out of spec\n");
 		rc_adc_cleanup();
 		return -1;
@@ -934,7 +1021,8 @@ int blue_specific_tests() {
 	// make sure 12V DC supply is connected
 	v = rc_adc_dc_jack();
 	fprintf(stderr, "dc jack input voltage: %.2fV\n", v);
-	if(v<10.0) {
+	if (v < 10.0)
+	{
 		fprintf(stderr, "ERROR: dc jack voltage too low\n");
 		rc_adc_cleanup();
 		return -2;
@@ -945,48 +1033,77 @@ int blue_specific_tests() {
 	// test imu
 	ret = rc_mpu_initialize_dmp(&data, conf);
 	rc_mpu_power_off();
-	if(ret<0) {
+	if (ret < 0)
+	{
 		fprintf(stderr, "failed: mpu9250 imu\n");
 		return -3;
 	}
 
 	// test barometer
-	ret = rc_bmp_init(BMP_OVERSAMPLE_16,BMP_FILTER_OFF);
+	ret = rc_bmp_init(BMP_OVERSAMPLE_16, BMP_FILTER_OFF);
 	rc_bmp_power_off();
-	if(ret<0) {
+	if (ret < 0)
+	{
 		fprintf(stderr, "failed: bmp280 barometer\n");
 		rc_mpu_power_off();
 		return -4;
 	}
 
-	//cleanup_cape();
+	// cleanup_cape();
 	return 0;
 }
 #endif
 
-void set_led_trigger(const char * led, const char * mode)
+void set_led_trigger(const char *led, const char *mode)
 {
 	int fd;
 	char path[100];
 	int mode_len;
+	ssize_t written;
 
-	sprintf(path, "/sys/class/leds/%s/trigger", led);
+	/* Validate input parameters */
+	if (!led || !mode)
+	{
+		fprintf(stderr, "ERROR: set_led_trigger: NULL parameter\n");
+		return;
+	}
+
+	/* Use snprintf to prevent buffer overflow */
+	if (snprintf(path, sizeof(path), "/sys/class/leds/%s/trigger", led) >= sizeof(path))
+	{
+		fprintf(stderr, "WARNING: LED path too long: %s\n", led);
+		return;
+	}
+
 	mode_len = strlen(mode);
 	fd = open(path, O_WRONLY);
-	if(!fd) return;
-	write(fd, mode, mode_len);
+	if (fd < 0)
+	{ /* FIXED: Correct check for open() failure */
+		/* LED may not exist on all boards - not critical, so just return */
+		return;
+	}
+
+	written = write(fd, mode, mode_len);
+	if (written != mode_len)
+	{
+		fprintf(stderr, "WARNING: Could not set LED %s trigger\n", led);
+	}
+
 	close(fd);
 }
 
 void set_user_leds(int code)
 {
-	if (code < 0) {
+	if (code < 0)
+	{
 		set_led_trigger("beaglebone:green:usr0", "heartbeat");
 		set_led_trigger("beaglebone:green:usr1", "mmc0");
 		set_led_trigger("beaglebone:green:usr2", "cpu");
 		set_led_trigger("beaglebone:green:usr3", "mmc1");
 		set_led_trigger("beaglebone:green:usr4", "phy0assoc");
-	} else {
+	}
+	else
+	{
 		set_led_trigger("beaglebone:green:usr0", (code & 1) ? "timer" : "none");
 		set_led_trigger("beaglebone:green:usr1", (code & 2) ? "timer" : "none");
 		set_led_trigger("beaglebone:green:usr2", (code & 4) ? "timer" : "none");
@@ -1012,7 +1129,7 @@ int test_comms_cape(const char *scan_value, unsigned id)
 	fd_sn = open("/sys/bus/i2c/devices/i2c-2/2-0056/2-00560/nvmem", O_RDWR);
 	lseek(fd_sn, 0, SEEK_SET);
 	r = read(fd_sn, str, 88);
-	if(r < 0)
+	if (r < 0)
 		printf("EEPROM read failure in test_comms_cape()\n");
 	str[89] = 0;
 	beagle_notice("name", &str[6]);
@@ -1021,10 +1138,10 @@ int test_comms_cape(const char *scan_value, unsigned id)
 	gpio_out_test("sinkB", 48);
 
 	memcpy(str, cape_eeprom, 88);
-	strcpy(&str[6], capes[id].name);	/* board name */
-	memcpy(&str[38], &scan_value[4], 4);	/* board version */
-	strcpy(&str[58], capes[id].id_str);	/* part number */
-	strncpy(&str[76], &scan_value[8], 16);	/* serial number */
+	strcpy(&str[6], capes[id].name);	   /* board name */
+	memcpy(&str[38], &scan_value[4], 4);   /* board version */
+	strcpy(&str[58], capes[id].id_str);	   /* part number */
+	strncpy(&str[76], &scan_value[8], 16); /* serial number */
 	str[89] = 0;
 	lseek(fd_sn, 0, SEEK_SET);
 	r = write(fd_sn, str, 88);
@@ -1039,28 +1156,28 @@ int test_comms_cape(const char *scan_value, unsigned id)
 	beagle_notice("eeprom", fail ? "fail" : "pass");
 
 	close(fd_sn);
-	return(fail);
+	return (fail);
 }
 
 int test_display18_cape(const char *scan_value, unsigned id)
 {
 	printf("%s %d - not supported\n", scan_value, id);
 	fail++;
-	return(fail);
+	return (fail);
 }
 
 int test_display50_cape(const char *scan_value, unsigned id)
 {
 	printf("%s %d - not supported\n", scan_value, id);
 	fail++;
-	return(fail);
+	return (fail);
 }
 
 int test_display70_cape(const char *scan_value, unsigned id)
 {
 	printf("%s %d - not supported\n", scan_value, id);
 	fail++;
-	return(fail);
+	return (fail);
 }
 
 /* BC0400A2yywwnnnnnnnn */
@@ -1076,7 +1193,7 @@ int test_load_cape(const char *scan_value, unsigned id)
 	fd_sn = open("/sys/bus/i2c/devices/i2c-2/2-0054/2-00540/nvmem", O_RDWR);
 	lseek(fd_sn, 0, SEEK_SET);
 	r = read(fd_sn, str, 88);
-	if(r < 0)
+	if (r < 0)
 		printf("EEPROM read failure in test_load_cape()\n");
 	str[89] = 0;
 	beagle_notice("name", &str[6]);
@@ -1091,10 +1208,10 @@ int test_load_cape(const char *scan_value, unsigned id)
 	gpio_out_test("sink8", 27);
 
 	memcpy(str, cape_eeprom, 88);
-	strcpy(&str[6], capes[id].name);	/* board name */
-	memcpy(&str[38], &scan_value[4], 4);	/* board version */
-	strcpy(&str[58], capes[id].id_str);	/* part number */
-	strncpy(&str[76], &scan_value[8], 16);	/* serial number */
+	strcpy(&str[6], capes[id].name);	   /* board name */
+	memcpy(&str[38], &scan_value[4], 4);   /* board version */
+	strcpy(&str[58], capes[id].id_str);	   /* part number */
+	strncpy(&str[76], &scan_value[8], 16); /* serial number */
 	str[89] = 0;
 	lseek(fd_sn, 0, SEEK_SET);
 	r = write(fd_sn, str, 88);
@@ -1110,7 +1227,7 @@ int test_load_cape(const char *scan_value, unsigned id)
 
 	close(fd_sn);
 
-	return(fail);
+	return (fail);
 }
 
 /* BC0500A2yywwnnnnnnnn */
@@ -1127,7 +1244,7 @@ int test_motor_cape(const char *scan_value, unsigned id)
 	fd_sn = open("/sys/bus/i2c/devices/i2c-2/2-0055/2-00550/nvmem", O_RDWR);
 	lseek(fd_sn, 0, SEEK_SET);
 	r = read(fd_sn, str, 88);
-	if(r < 0)
+	if (r < 0)
 		printf("EEPROM read failure in test_motor_cape()\n");
 	str[89] = 0;
 	beagle_notice("name", &str[6]);
@@ -1196,10 +1313,10 @@ int test_motor_cape(const char *scan_value, unsigned id)
 	system("bash -c 'echo 0 > /sys/devices/platform/ocp/48304000.*/48304200.*/pwm/pwmchip*/pwm*0/enable'");
 
 	memcpy(str, cape_eeprom, 88);
-	strcpy(&str[6], capes[id].name);	/* board name */
-	memcpy(&str[38], &scan_value[4], 4);	/* board version */
-	strcpy(&str[58], capes[id].id_str);	/* part number */
-	strncpy(&str[76], &scan_value[8], 16);	/* serial number */
+	strcpy(&str[6], capes[id].name);	   /* board name */
+	memcpy(&str[38], &scan_value[4], 4);   /* board version */
+	strcpy(&str[58], capes[id].id_str);	   /* part number */
+	strncpy(&str[76], &scan_value[8], 16); /* serial number */
 	str[89] = 0;
 	lseek(fd_sn, 0, SEEK_SET);
 	r = write(fd_sn, str, 88);
@@ -1215,14 +1332,14 @@ int test_motor_cape(const char *scan_value, unsigned id)
 
 	close(fd_sn);
 
-	return(fail);
+	return (fail);
 }
 
 int test_power_cape(const char *scan_value, unsigned id)
 {
 	printf("%s %d - not supported\n", scan_value, id);
 	fail++;
-	return(fail);
+	return (fail);
 }
 
 /* BC0700A2yywwnnnnnnnn */
@@ -1238,7 +1355,7 @@ int test_proto_cape(const char *scan_value, unsigned id)
 	fd_sn = open("/sys/bus/i2c/devices/i2c-2/2-0057/2-00570/nvmem", O_RDWR);
 	lseek(fd_sn, 0, SEEK_SET);
 	r = read(fd_sn, str, 88);
-	if(r < 0)
+	if (r < 0)
 		printf("EEPROM read failure in test_proto_cape()\n");
 	str[89] = 0;
 	beagle_notice("name", &str[6]);
@@ -1249,10 +1366,10 @@ int test_proto_cape(const char *scan_value, unsigned id)
 	gpio_out_test("Green", 46);
 
 	memcpy(str, cape_eeprom, 88);
-	strcpy(&str[6], capes[id].name);	/* board name */
-	memcpy(&str[38], &scan_value[4], 4);	/* board version */
-	strcpy(&str[58], capes[id].id_str);	/* part number */
-	strncpy(&str[76], &scan_value[8], 16);	/* serial number */
+	strcpy(&str[6], capes[id].name);	   /* board name */
+	memcpy(&str[38], &scan_value[4], 4);   /* board version */
+	strcpy(&str[58], capes[id].id_str);	   /* part number */
+	strncpy(&str[76], &scan_value[8], 16); /* serial number */
 	str[89] = 0;
 	lseek(fd_sn, 0, SEEK_SET);
 	r = write(fd_sn, str, 88);
@@ -1267,7 +1384,7 @@ int test_proto_cape(const char *scan_value, unsigned id)
 	beagle_notice("eeprom", fail ? "fail" : "pass");
 
 	close(fd_sn);
-	return(fail);
+	return (fail);
 }
 
 /* BC0800A2yywwnnnnnnnn */
@@ -1283,7 +1400,7 @@ int test_relay_cape(const char *scan_value, unsigned id)
 	fd_sn = open("/sys/bus/i2c/devices/i2c-2/2-0054/2-00540/nvmem", O_RDWR);
 	lseek(fd_sn, 0, SEEK_SET);
 	r = read(fd_sn, str, 88);
-	if(r < 0)
+	if (r < 0)
 		printf("EEPROM read failure in test_relay_cape()\n");
 	str[89] = 0;
 	beagle_notice("name", &str[6]);
@@ -1293,18 +1410,18 @@ int test_relay_cape(const char *scan_value, unsigned id)
 	gpio_out_test("relay3", 112);
 	gpio_out_test("relay4", 115);
 
-	//for(r = 0; r < 88; r++) printf("%02x", cape_eeprom[r]); printf("\n");
+	// for(r = 0; r < 88; r++) printf("%02x", cape_eeprom[r]); printf("\n");
 	memcpy(str, cape_eeprom, 88);
-	//for(r = 0; r < 88; r++) printf("%02x", str[r]); printf("\n");
-	strcpy(&str[6], capes[id].name);	/* board name */
-	//for(r = 0; r < 88; r++) printf("%02x", str[r]); printf("\n");
-	memcpy(&str[38], &scan_value[4], 4);	/* board version */
-	//for(r = 0; r < 88; r++) printf("%02x", str[r]); printf("\n");
-	strcpy(&str[58], capes[id].id_str);	/* part number */
-	//for(r = 0; r < 88; r++) printf("%02x", str[r]); printf("\n");
-	strncpy(&str[76], &scan_value[8], 16);	/* serial number */
+	// for(r = 0; r < 88; r++) printf("%02x", str[r]); printf("\n");
+	strcpy(&str[6], capes[id].name); /* board name */
+	// for(r = 0; r < 88; r++) printf("%02x", str[r]); printf("\n");
+	memcpy(&str[38], &scan_value[4], 4); /* board version */
+	// for(r = 0; r < 88; r++) printf("%02x", str[r]); printf("\n");
+	strcpy(&str[58], capes[id].id_str); /* part number */
+	// for(r = 0; r < 88; r++) printf("%02x", str[r]); printf("\n");
+	strncpy(&str[76], &scan_value[8], 16); /* serial number */
 	str[89] = 0;
-	//for(r = 0; r < 88; r++) printf("%02x", str[r]); printf("\n");
+	// for(r = 0; r < 88; r++) printf("%02x", str[r]); printf("\n");
 	lseek(fd_sn, 0, SEEK_SET);
 	r = write(fd_sn, str, 88);
 	lseek(fd_sn, 0, SEEK_SET);
@@ -1314,21 +1431,21 @@ int test_relay_cape(const char *scan_value, unsigned id)
 	beagle_notice("ver/mfr", &str2[38]);
 	beagle_notice("partno", &str2[58]);
 	beagle_notice("serial", &str2[76]);
-	//for(r = 0; r < 88; r++) printf("%02x", str[r]); printf("\n");
-	//for(r = 0; r < 88; r++) printf("%02x", str2[r]); printf("\n");
+	// for(r = 0; r < 88; r++) printf("%02x", str[r]); printf("\n");
+	// for(r = 0; r < 88; r++) printf("%02x", str2[r]); printf("\n");
 	fail = memcmp(str, str2, 88) ? 1 : 0;
 	beagle_notice("eeprom", fail ? "fail" : "pass");
 
 	close(fd_sn);
 
-	return(fail);
+	return (fail);
 }
 
 int test_robotics_cape(const char *scan_value, unsigned id)
 {
 	printf("%s %d - not supported\n", scan_value, id);
 	fail++;
-	return(fail);
+	return (fail);
 }
 
 /* BC0A00A2yywwnnnnnnnn */
@@ -1345,7 +1462,7 @@ int test_servo_cape(const char *scan_value, unsigned id)
 	fd_sn = open("/sys/bus/i2c/devices/i2c-2/2-0054/2-00540/nvmem", O_RDWR);
 	lseek(fd_sn, 0, SEEK_SET);
 	r = read(fd_sn, str, 88);
-	if(r < 0)
+	if (r < 0)
 		printf("EEPROM read failure in test_servo_cape()\n");
 	str[89] = 0;
 	beagle_notice("name", &str[6]);
@@ -1487,10 +1604,10 @@ int test_servo_cape(const char *scan_value, unsigned id)
 	system("bash -c 'echo 0 > /sys/bus/i2c/drivers/pca9685-pwm/2-0070/pwm/pwmchip*/pwm*:15/enable'");
 
 	memcpy(str, cape_eeprom, 88);
-	strcpy(&str[6], capes[id].name);	/* board name */
-	memcpy(&str[38], &scan_value[4], 4);	/* board version */
-	strcpy(&str[58], capes[id].id_str);	/* part number */
-	strncpy(&str[76], &scan_value[8], 16);	/* serial number */
+	strcpy(&str[6], capes[id].name);	   /* board name */
+	memcpy(&str[38], &scan_value[4], 4);   /* board version */
+	strcpy(&str[58], capes[id].id_str);	   /* part number */
+	strncpy(&str[76], &scan_value[8], 16); /* serial number */
 	str[89] = 0;
 	lseek(fd_sn, 0, SEEK_SET);
 	r = write(fd_sn, str, 88);
@@ -1506,7 +1623,7 @@ int test_servo_cape(const char *scan_value, unsigned id)
 
 	close(fd_sn);
 
-	return(fail);
+	return (fail);
 }
 
 /* PC0000Axyywwnnnnnnnn */
@@ -1528,7 +1645,7 @@ int test_gamepup_cape(const char *scan_value, unsigned id)
 	fd_sn = open("/sys/bus/i2c/devices/i2c-2/2-0057/2-00570/nvmem", O_RDWR);
 	lseek(fd_sn, 0, SEEK_SET);
 	r = read(fd_sn, str, 88);
-	if(r < 0)
+	if (r < 0)
 		printf("EEPROM read failure in test_gamepup_cape()\n");
 	str[89] = 0;
 	beagle_notice("name", &str[6]);
@@ -1557,10 +1674,10 @@ int test_gamepup_cape(const char *scan_value, unsigned id)
 
 	/* Write EEPROM */
 	memcpy(str, cape_eeprom, 88);
-	strcpy(&str[6], capes[id].name);	/* board name */
-	memcpy(&str[38], &scan_value[4], 4);	/* board version */
-	strcpy(&str[58], capes[id].id_str);	/* part number */
-	strncpy(&str[76], &scan_value[8], 16);	/* serial number */
+	strcpy(&str[6], capes[id].name);	   /* board name */
+	memcpy(&str[38], &scan_value[4], 4);   /* board version */
+	strcpy(&str[58], capes[id].id_str);	   /* part number */
+	strncpy(&str[76], &scan_value[8], 16); /* serial number */
 	str[89] = 0;
 	lseek(fd_sn, 0, SEEK_SET);
 	r = write(fd_sn, str, 88);
@@ -1574,14 +1691,15 @@ int test_gamepup_cape(const char *scan_value, unsigned id)
 	fail = memcmp(str, str2, 88) ? 1 : 0;
 	beagle_notice("eeprom", fail ? "fail" : "pass");
 
-	if(fail) {
+	if (fail)
+	{
 		set_led_trigger("gamepup::left", "timer");
 		set_led_trigger("gamepup::right", "timer");
 	}
 
 	/* Finish */
 	close(fd_sn);
-	return(fail);
+	return (fail);
 }
 
 /* PC0100Axyywwnnnnnnnn */
@@ -1606,7 +1724,7 @@ int test_techlab_cape(const char *scan_value, unsigned id)
 	fd_sn = open("/sys/bus/i2c/devices/i2c-2/2-0057/2-00570/nvmem", O_RDWR);
 	lseek(fd_sn, 0, SEEK_SET);
 	r = read(fd_sn, str, 88);
-	if(r < 0)
+	if (r < 0)
 		printf("EEPROM read failure in test_techlab_cape()\n");
 	str[89] = 0;
 	beagle_notice("name", &str[6]);
@@ -1695,7 +1813,7 @@ int test_techlab_cape(const char *scan_value, unsigned id)
 	fd_light = open("/sys/bus/iio/devices/iio:device0/in_voltage0_raw", O_RDWR);
 	lseek(fd_light, 0, SEEK_SET);
 	r = read(fd_light, str, 5);
-	if(r < 0)
+	if (r < 0)
 		printf("Light sensor read failure in test_techlab_cape()\n");
 	ptr = strtok(str, "\n");
 	beagle_notice("light", ptr);
@@ -1704,20 +1822,23 @@ int test_techlab_cape(const char *scan_value, unsigned id)
 	fd_accel = open("/sys/bus/iio/devices/iio:device1/in_accel_x_raw", O_RDWR);
 	lseek(fd_accel, 0, SEEK_SET);
 	r = read(fd_accel, str, 5);
-	if(r < 0) {
+	if (r < 0)
+	{
 		fail++;
 		ptr = (char *)"fail";
-	} else {
+	}
+	else
+	{
 		ptr = strtok(str, "\n");
 	}
 	beagle_notice("accel", str);
 
 	/* Write EEPROM */
 	memcpy(str, cape_eeprom, 88);
-	strcpy(&str[6], capes[id].name);	/* board name */
-	memcpy(&str[38], &scan_value[4], 4);	/* board version */
-	strcpy(&str[58], capes[id].id_str);	/* part number */
-	strncpy(&str[76], &scan_value[8], 16);	/* serial number */
+	strcpy(&str[6], capes[id].name);	   /* board name */
+	memcpy(&str[38], &scan_value[4], 4);   /* board version */
+	strcpy(&str[58], capes[id].id_str);	   /* part number */
+	strncpy(&str[76], &scan_value[8], 16); /* serial number */
 	str[89] = 0;
 	lseek(fd_sn, 0, SEEK_SET);
 	r = write(fd_sn, str, 88);
@@ -1728,17 +1849,17 @@ int test_techlab_cape(const char *scan_value, unsigned id)
 	beagle_notice("ver/mfr", &str2[38]);
 	beagle_notice("partno", &str2[58]);
 	beagle_notice("serial", &str2[76]);
-	fail = memcmp(str, str2, 88) ? (fail+1) : fail;
+	fail = memcmp(str, str2, 88) ? (fail + 1) : fail;
 	beagle_notice("eeprom", fail ? "fail" : "pass");
 
-	if(fail)
+	if (fail)
 		set_led_trigger("techlab::red", "timer");
 	else
 		set_led_trigger("techlab::green", "timer");
 
 	/* Finish */
 	close(fd_sn);
-	return(fail);
+	return (fail);
 }
 
 /* PC0200Axyywwnnnnnnnn */
@@ -1746,7 +1867,7 @@ int test_ppilot_cape(const char *scan_value, unsigned id)
 {
 	printf("%s %d - not supported\n", scan_value, id);
 	fail++;
-	return(fail);
+	return (fail);
 }
 
 void install_overlay(const char *scan_value, const char *id_str)
@@ -1771,7 +1892,8 @@ int gpio_out_test(const char *name, unsigned pin)
 	struct stat mystat;
 
 	sprintf(buffer, pinfile, pin);
-	if(stat(buffer, &mystat) != 0) {
+	if (stat(buffer, &mystat) != 0)
+	{
 		sprintf(buffer, export, pin);
 		system(buffer);
 	}
@@ -1786,76 +1908,95 @@ int gpio_out_test(const char *name, unsigned pin)
 	beagle_notice(name, "off");
 	system(sleep);
 
-	return(0);
+	return (0);
 }
-//function to write results to file. FIle is shared with web server.
-void write_results_to_file(const char *filename, struct test_result *results, int count) {
-    FILE *fp = fopen(filename, "w");
-    if (!fp) return;
+// function to write results to file. FIle is shared with web server.
+void write_results_to_file(const char *filename, struct test_result *results, int count)
+{
+	FILE *fp = fopen(filename, "w");
+	if (!fp)
+		return;
 
-    fprintf(fp, "[\n");
-    for (int i = 0; i < count; ++i) {
-        fprintf(fp, "  {\"test\": \"%s\", \"status\": \"%s\", \"timestamp\": %ld}%s\n",
-                results[i].test, results[i].status, results[i].timestamp,
-                i < count - 1 ? "," : "");
-    }
-    fprintf(fp, "]\n");
-    fclose(fp);
-}
-
-void spawn_web_server_async(const char *json_path, struct test_result *results, int count) {
-    //printf("[DEBUG] Reached Spawn Web Server ");
-    write_results_to_file(json_path, results, count);
-
-    if (access(json_path, F_OK) != 0) {
-        fprintf(stderr, "[ERROR] %s not found. Skipping web_server launch.\n", json_path);
-        return;
-    }
-
-    pid_t pid = fork();
-    if (pid == 0) {
-        // Child process
-        execl("/usr/sbin/web_server", "web_server", json_path, NULL);
-        perror("[ERROR] Failed to exec web_server");
-        exit(1);
-    } else if (pid > 0) {
-        // Parent
-        printf("[DEBUG] Launched web_server with PID %d\n", pid);
-    } else {
-        perror("[ERROR] fork() failed");
-    }
+	fprintf(fp, "[\n");
+	for (int i = 0; i < count; ++i)
+	{
+		fprintf(fp, "  {\"test\": \"%s\", \"status\": \"%s\", \"timestamp\": %ld}%s\n",
+				results[i].test, results[i].status, results[i].timestamp,
+				i < count - 1 ? "," : "");
+	}
+	fprintf(fp, "]\n");
+	fclose(fp);
 }
 
-void spawn_mqtt_publisher_async(const char *json_path, struct test_result *results, int count, struct app_config *cfg) {
-    if (!cfg->enable_mqtt) {
-        printf("[DEBUG] MQTT disabled in config, skipping MQTT \n");
-        return;
-    }
+void spawn_web_server_async(const char *json_path, struct test_result *results, int count)
+{
+	// printf("[DEBUG] Reached Spawn Web Server ");
+	write_results_to_file(json_path, results, count);
 
-    // Json Verification
-    if (access(json_path, F_OK) != 0) {
-        fprintf(stderr, "[ERROR] %s not found. Skipping MQTT  launch.\n", json_path);
-        return;
-    }
+	if (access(json_path, F_OK) != 0)
+	{
+		fprintf(stderr, "[ERROR] %s not found. Skipping web_server launch.\n", json_path);
+		return;
+	}
 
-    // MQTT Config verification
-    if (strlen(cfg->mqtt_host) == 0 || strlen(cfg->mqtt_topic) == 0) {
-        fprintf(stderr, "[ERROR] MQTT host or topic not configured. Skipping MQTT publisher.\n");
-        return;
-    }
+	pid_t pid = fork();
+	if (pid == 0)
+	{
+		// Child process
+		execl("/usr/sbin/web_server", "web_server", json_path, NULL);
+		perror("[ERROR] Failed to exec web_server");
+		exit(1);
+	}
+	else if (pid > 0)
+	{
+		// Parent
+		printf("[DEBUG] Launched web_server with PID %d\n", pid);
+	}
+	else
+	{
+		perror("[ERROR] fork() failed");
+	}
+}
 
-    printf("[DEBUG] Launching MQTT publisher for %s\n", json_path);
+void spawn_mqtt_publisher_async(const char *json_path, struct test_result *results, int count, struct app_config *cfg)
+{
+	if (!cfg->enable_mqtt)
+	{
+		printf("[DEBUG] MQTT disabled in config, skipping MQTT \n");
+		return;
+	}
 
-    pid_t pid = fork();
-    if (pid == 0) {
-        // child
-        execl("/usr/sbin/mqtt_publisher", "mqtt_publisher", json_path, NULL);
-        perror("[ERROR] Failed to exec mqtt_publisher");
-        exit(1);
-    } else if (pid > 0) {
-        // parenr
-        printf("[DEBUG] Launched mqtt_publisher with PID %d\n", pid);
-    } else {
-        perror("[ERROR] fork() failed for MQTT publisher");
-    }
+	// Json Verification
+	if (access(json_path, F_OK) != 0)
+	{
+		fprintf(stderr, "[ERROR] %s not found. Skipping MQTT  launch.\n", json_path);
+		return;
+	}
+
+	// MQTT Config verification
+	if (strlen(cfg->mqtt_host) == 0 || strlen(cfg->mqtt_topic) == 0)
+	{
+		fprintf(stderr, "[ERROR] MQTT host or topic not configured. Skipping MQTT publisher.\n");
+		return;
+	}
+
+	printf("[DEBUG] Launching MQTT publisher for %s\n", json_path);
+
+	pid_t pid = fork();
+	if (pid == 0)
+	{
+		// child
+		execl("/usr/sbin/mqtt_publisher", "mqtt_publisher", json_path, NULL);
+		perror("[ERROR] Failed to exec mqtt_publisher");
+		exit(1);
+	}
+	else if (pid > 0)
+	{
+		// parenr
+		printf("[DEBUG] Launched mqtt_publisher with PID %d\n", pid);
+	}
+	else
+	{
+		perror("[ERROR] fork() failed for MQTT publisher");
+	}
 }
